@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulsegrid Healthcare Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #101c2c;
+            color: white;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 230px;
+            min-height: 100vh;
+            background: #17283d;
+            padding: 25px 15px;
+        }
+
+        .sidebar h2 {
+            color: #55d6e8;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #bdcbd9;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #45c9dc;
+            color: #102033;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .main p {
+            color: #a9bacb;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #1b3048;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .card h2 {
+            color: #55d6e8;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: #1b3048;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .panel h3 {
+            margin-bottom: 25px;
+        }
+
+        .chart {
+            height: 220px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            border-bottom: 1px solid gray;
+        }
+
+        .bar {
+            width: 35px;
+            background: #55d6e8;
+            border-radius: 5px 5px 0 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 8px;
+            text-align: left;
+            border-bottom: 1px solid #354b63;
+        }
+
+        th {
+            color: #55d6e8;
+        }
+
+        .status {
+            color: #65e6a0;
+        }
+
+        @media(max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Pulsegrid</h2>
+
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Patient Records</a>
+        <a href="#">Health Analytics</a>
+        <a href="#">Appointments</a>
+        <a href="#">Medical Reports</a>
+        <a href="#">Reports & Insights</a>
+    </div>
+
+    <div class="main">
+
+        <header>
+            <h1>Dashboard</h1>
+            <p>Welcome to Healthcare Analytics Dashboard</p>
+        </header>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>120</h2>
+                <p>Total Patients</p>
+            </div>
+
+            <div class="card">
+                <h2>15</h2>
+                <p>Total Doctors</p>
+            </div>
+
+            <div class="card">
+                <h2>45</h2>
+                <p>Total Appointments</p>
+            </div>
+
+            <div class="card">
+                <h2>12</h2>
+                <p>Upcoming Appointments</p>
+            </div>
+
+        </div>
+
+        <div class="content">
+
+            <div class="panel">
+                <h3>Health Statistics</h3>
+
+                <div class="chart">
+                    <div class="bar" style="height:70%"></div>
+                    <div class="bar" style="height:45%"></div>
+                    <div class="bar" style="height:85%"></div>
+                    <div class="bar" style="height:55%"></div>
+                    <div class="bar" style="height:65%"></div>
+                </div>
+
+                <p style="margin-top:15px">
+                    Patient Health Overview
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Latest Appointments</h3>
+
+                <table>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+
+                    <tr>
+                        <td>Patient 1</td>
+                        <td>13 Dec</td>
+                        <td class="status">Confirmed</td>
+                    </tr>
+
+                    <tr>
+                        <td>Patient 2</td>
+                        <td>14 Dec</td>
+                        <td class="status">Pending</td>
+                    </tr>
+
+                    <tr>
+                        <td>Patient 3</td>
+                        <td>15 Dec</td>
+                        <td class="status">Completed</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
